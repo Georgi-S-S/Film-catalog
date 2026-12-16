@@ -1,0 +1,221 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: white;
+    font-size: 30px;
+}
+
+header h1 span {
+    color: #e50914;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+header input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.hero {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    background: linear-gradient(90deg, #000, transparent),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.btn {
+    background: #e50914;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #b20710;
+}
+
+.movies-section, .favorites {
+    padding: 50px 6%;
+}
+
+.movies-section h2, .favorites h2 {
+    margin-bottom: 25px;
+}
+
+.categories {
+    margin-bottom: 30px;
+}
+
+.categories button {
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #e50914;
+}
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.movie {
+    background: #1c1c1c;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.movie:hover {
+    transform: translateY(-7px);
+}
+
+.movie img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.movie h3 {
+    margin: 12px 0;
+}
+
+.movie p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.movie button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 9px;
+    margin: 4px 2px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.movie button:hover {
+    background: #b20710;
+}
+
+.favorites li {
+    padding: 10px;
+    list-style: none;
+    border-bottom: 1px solid #333;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #202020;
+    padding: 35px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.modal-content h2, .modal-content p {
+    margin-bottom: 20px;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    color: #e50914;
+}
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+}
