@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="bg">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CINEMAX - Филми</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>CINE<span>MAX</span></h1>
+
+    <nav>
+
+        <a href="#home">Начало</a>
+
+        <a href="#movies">Филми</a>
+
+        <a href="#favorites">Любими</a>
+
+    </nav>
+
+    <input type="text" id="search" placeholder="Търси филм...">
+
+</header>
+
+<section class="hero" id="home">
+
+    <div>
+
+        <h2>Открий своя следващ филм</h2>
+
+        <p>Най-добрите филми на едно място.</p>
+
+        <a href="#movies" class="btn">Разгледай филмите</a>
+
+    </div>
+
+</section>
+
+<section class="movies-section" id="movies">
+
+    <h2>Популярни филми</h2>
+
+    <div class="categories">
+
+        <button onclick="filterMovies('all')">Всички</button>
+
+        <button onclick="filterMovies('action')">Екшън</button>
+
+        <button onclick="filterMovies('comedy')">Комедия</button>
+
+        <button onclick="filterMovies('horror')">Ужаси</button>
+
+        <button onclick="filterMovies('romance')">Романтика</button>
+
+    </div>
+
+    <div class="movie-container" id="movieContainer">
+
+        <div class="movie" data-category="action" data-title="Fast X">
+
+            <img src="https://image.tmdb.org/t/p/w500/fiVW06jE7z9YnO4trhaMEdclSiC.jpg">
+
+            <h3>Fast X</h3>
+
+            <p>Екшън | 2023</p>
+
+            <button onclick="showInfo('Fast X', 'Екшън филм от поредицата Бързи и яростни.', 'https://www.youtube.com/results?search_query=Fast+X+trailer')">Информация</button>
+
+            <button onclick="addFavorite('Fast X')">♡ Любими</button>
+
+        </div>
+
+        <div class="movie" data-category="comedy" data-title="Free Guy">
+
+            <img src="https://image.tmdb.org/t/p/w500/xmbU4JTUm8rsdtn7Y3Fcm30GpeT.jpg">
+
+            <h3>Free Guy</h3>
+
+            <p>Комедия | 2021</p>
+
+            <button onclick="showInfo('Free Guy', 'Комедия за банков служител, който открива, че живее във видеоигра.', 'https://www.youtube.com/results?search_query=Free+Guy+trailer')">Информация</button>
+
+            <button onclick="addFavorite('Free Guy')">♡ Любими</button>
+
+        </div>
+
+        <div class="movie" data-category="horror" data-title="The Nun">
+
+            <img src="https://image.tmdb.org/t/p/w500/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg">
+
+            <h3>The Nun</h3>
+
+            <p>Ужаси | 2018</p>
+
+            <button onclick="showInfo('The Nun', 'Мистериозен филм на ужасите.', 'https://www.youtube.com/results?search_query=The+Nun+trailer')">Информация</button>
+
+            <button onclick="addFavorite('The Nun')">♡ Любими</button>
+
+        </div>
+
+        <div class="movie" data-category="romance" data-title="The Notebook">
+
+            <img src="https://image.tmdb.org/t/p/w500/qom1SZSENdmHFNZBXbtJAU0WTlC.jpg">
+
+            <h3>The Notebook</h3>
+
+            <p>Романтика | 2004</p>
+
+            <button onclick="showInfo('The Notebook', 'Романтична история за любовта и спомените.', 'https://www.youtube.com/results?search_query=The+Notebook+trailer')">Информация</button>
+
+            <button onclick="addFavorite('The Notebook')">♡ Любими</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="favorites" id="favorites">
+
+    <h2>Моите любими филми</h2>
+
+    <ul id="favoriteList"></ul>
+
+</section>
+
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <a id="trailer" href="#" target="_blank" class="btn">Гледай трейлър</a>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>© 2026 CINEMAX | Всички права запазени</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
