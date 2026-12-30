@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Edit film{% else %}Add a film{% endif %} - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="form-card">
+        <h2>{% if is_edit %}Edit “{{ movie.title }}”{% else %}Add a new film{% endif %}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="card-actions">
+                <button type="submit" class="btn">{% if is_edit %}Save changes{% else %}Add film{% endif %}</button>
+                {% if is_edit %}
+                    <a href="{% url 'movie_detail' movie.id %}" class="btn btn-secondary">Cancel</a>
+                {% else %}
+                    <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

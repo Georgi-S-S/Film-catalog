@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Create account - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="form-card">
+        <p class="section-kicker">JOIN CINEMAX</p>
+        <h2>Create your account</h2>
+        <p class="description">Save films to your watchlist and share your ratings with the community.</p>
+        <p class="form-footnote">Use at least 8 characters, including one uppercase letter and one number.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="card-actions">
+                <button type="submit" class="btn">Create account</button>
+                <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+        <p class="form-footnote">Already registered? <a href="{% url 'login' %}">Log in</a>.</p>
+    </div>
+</section>
+{% endblock %}

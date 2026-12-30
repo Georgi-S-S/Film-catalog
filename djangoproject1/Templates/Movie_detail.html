@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }} - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="detail-card">
+        <span class="badge"><a href="{% url 'genre_detail' movie.genre.id %}">{{ movie.genre.name }}</a></span>
+        <h2>{{ movie.title }}</h2>
+        <p class="meta">Production year: <strong>{{ movie.year }}</strong> <span>·</span> Genre: <a href="{% url 'genre_detail' movie.genre.id %}">{{ movie.genre.name }}</a></p>
+        <p class="rating-summary">Average audience rating: <strong>{% if average_rating %}{{ average_rating|floatformat:1 }} / 10{% else %}Not yet rated{% endif %}</strong>{% if rating_count %} · {{ rating_count }} vote{{ rating_count|pluralize }}{% endif %}</p>
+        <p class="description">{{ movie.description|linebreaksbr }}</p>
+
+        {% if user.is_authenticated %}
+            <div class="member-actions">
+                <form method="post" action="{% url 'toggle_watchlist' movie.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">{% if is_in_watchlist %}Remove from watchlist{% else %}Add to watchlist{% endif %}</button>
+                </form>
+                <form class="rating-form" method="post" action="{% url 'rate_movie' movie.id %}">
+                    {% csrf_token %}
+                    {{ rating_form.as_p }}
+                    <button type="submit" class="btn">{% if user_rating %}Update rating{% else %}Rate this film{% endif %}</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="member-prompt"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in</a> or <a href="{% url 'register' %}">create an account</a> to save this film and rate it.</p>
+        {% endif %}
+
+        <div class="card-actions">
+            {% if perms.movies.change_movie %}<a href="{% url 'edit_movie' movie.id %}" class="btn">Edit film</a>{% endif %}
+            {% if perms.movies.delete_movie %}<a href="{% url 'delete_movie' movie.id %}" class="btn btn-danger">Delete film</a>{% endif %}
+            <a href="{% url 'index' %}" class="btn btn-secondary">← Back to films</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ genre.name }} - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="movies-section">
+    <div class="section-header">
+        <h2>{{ genre.name }} films</h2>
+        <a href="{% url 'genres_list' %}" class="btn btn-secondary">← All genres</a>
+    </div>
+
+    {% if movies %}
+        <div class="movie-container">
+            {% for movie in movies %}
+                <div class="movie">
+                    <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                    <p class="movie-meta">{{ movie.year }} <span>·</span> {{ movie.genre.name }}</p>
+                    <p class="movie-excerpt">{{ movie.description|truncatewords:18 }}</p>
+                    <div class="card-actions">
+                        <a href="{% url 'movie_detail' movie.id %}" class="btn btn-small">View details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No films have been added to {{ genre.name }} yet.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

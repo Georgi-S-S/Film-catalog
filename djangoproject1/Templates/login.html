@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Log in - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="form-card">
+        <p class="section-kicker">WELCOME BACK</p>
+        <h2>Log in</h2>
+        <p class="description">Sign in to manage your watchlist and ratings.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <div class="card-actions">
+                <button type="submit" class="btn">Log in</button>
+                <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+        <p class="form-footnote">New to CINEMAX? <a href="{% url 'register' %}">Create an account</a>.</p>
+    </div>
+</section>
+{% endblock %}

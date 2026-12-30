@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}CINEMAX - Film Catalog{% endblock %}
+
+{% block content %}
+{% if not query and not selected_title and not selected_genre and not year_from and not year_to %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">A WORLD OF STORIES</p>
+        <h2>Discover your next film</h2>
+        <p>Find something unforgettable to watch, from every genre and every era.</p>
+        <a href="#movies" class="btn">Explore the collection</a>
+    </div>
+</section>
+{% endif %}
+
+<section class="movies-section" id="movies">
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">THE CINEMAX COLLECTION</p>
+            {% if query %}
+                <h2>Results for “{{ query }}”</h2>
+            {% else %}
+                <h2>Explore the films</h2>
+            {% endif %}
+        </div>
+        {% if user.is_staff and perms.movies.add_movie %}<a href="{% url 'add_movie' %}" class="btn">+ Add a film</a>{% endif %}
+    </div>
+
+    <form class="movie-filters" method="get" action="{% url 'index' %}">
+        <div class="filter-field filter-search">
+            <label for="movie-query">Search titles</label>
+            <input id="movie-query" type="search" name="q" value="{{ query }}" placeholder="Search by title...">
+        </div>
+        <div class="filter-field">
+            <label for="movie-title">Choose a title</label>
+            <select id="movie-title" name="title">
+                <option value="">All titles</option>
+            {% for title in movie_titles %}
+                <option value="{{ title }}" {% if selected_title == title %}selected{% endif %}>{{ title }}</option>
+            {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="movie-genre">Genre</label>
+            <select id="movie-genre" name="genre">
+                <option value="">All genres</option>
+            {% for genre in genres %}
+                <option value="{{ genre.id }}" {% if selected_genre == genre.id %}selected{% endif %}>{{ genre.name }}</option>
+            {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field year-range">
+            <label for="year-from">Production year</label>
+            <div class="year-fields">
+                <select id="year-from" name="year_from" aria-label="From year">
+                    <option value="">From any year</option>
+                {% for year in years %}
+                    <option value="{{ year }}" {% if year_from == year|stringformat:"s" %}selected{% endif %}>{{ year }}</option>
+                {% endfor %}
+                </select>
+                <span>to</span>
+                <select name="year_to" aria-label="To year">
+                    <option value="">To any year</option>
+                {% for year in years %}
+                    <option value="{{ year }}" {% if year_to == year|stringformat:"s" %}selected{% endif %}>{{ year }}</option>
+                {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="filter-field">
+            <label for="movie-sort">Sort by</label>
+            <select id="movie-sort" name="sort">
+                <option value="">Catalog order</option>
+                <option value="rating" {% if selected_sort == 'rating' %}selected{% endif %}>Top rated</option>
+            </select>
+        </div>
+        <button type="submit" class="btn filter-submit">Apply filters</button>
+        {% if query or selected_title or selected_genre or year_from or year_to or selected_sort %}
+            <a href="{% url 'index' %}" class="clear-filters">Clear all</a>
+        {% endif %}
+    </form>
+    {% if year_error %}<p class="filter-error" role="alert">{{ year_error }}</p>{% endif %}
+
+    {% if movies %}
+        <p class="results-count">{{ movies|length }} film{% if movies|length != 1 %}s{% endif %} found</p>
+        <div class="movie-container">
+            {% for movie in movies %}
+                <div class="movie">
+                    <span class="badge"><a href="{% url 'genre_detail' movie.genre.id %}">{{ movie.genre.name }}</a></span>
+                    <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                    <p class="movie-meta">{{ movie.year }} <span>·</span> {{ movie.genre.name }}</p>
+                    <p class="rating-summary">{% if movie.average_rating %}Audience rating: <strong>{{ movie.average_rating|floatformat:1 }} / 10</strong> · {{ movie.rating_count }} vote{{ movie.rating_count|pluralize }}{% else %}Not yet rated{% endif %}</p>
+                    <p class="movie-excerpt">{{ movie.description|truncatewords:18 }}</p>
+                    <div class="card-actions">
+                        <a href="{% url 'movie_detail' movie.id %}" class="btn btn-small">View details</a>
+                        {% if user.is_authenticated %}
+                            <form method="post" action="{% url 'toggle_watchlist' movie.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button type="submit" class="btn btn-secondary btn-small">{% if movie.id in watchlist_movie_ids %}Remove from watchlist{% else %}Add to watchlist{% endif %}</button>
+                            </form>
+                        {% else %}
+                            <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-secondary btn-small">Add to watchlist</a>
+                        {% endif %}
+                        {% if perms.movies.change_movie %}<a href="{% url 'edit_movie' movie.id %}" class="btn btn-secondary btn-small">Edit</a>{% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            {% if query or selected_title or selected_genre or year_from or year_to or selected_sort %}
+                <p>No films match these filters.</p>
+                <a href="{% url 'index' %}" class="btn">Clear filters</a>
+            {% else %}
+                <p>Your catalog is ready for its first film.</p>
+                {% if user.is_staff and perms.movies.add_movie %}<a href="{% url 'add_movie' %}" class="btn">Add the first film</a>{% endif %}
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}My watchlist - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="movies-section">
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">YOUR PERSONAL COLLECTION</p>
+            <h2>My watchlist</h2>
+        </div>
+        <a href="{% url 'index' %}" class="btn btn-secondary">Explore films</a>
+    </div>
+
+    {% if movies %}
+        <div class="movie-container">
+            {% for movie in movies %}
+                <div class="movie">
+                    <span class="badge"><a href="{% url 'genre_detail' movie.genre.id %}">{{ movie.genre.name }}</a></span>
+                    <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                    <p class="movie-meta">{{ movie.year }} <span>·</span> {{ movie.genre.name }}</p>
+                    <p class="rating-summary">{% if movie.average_rating %}Audience rating: <strong>{{ movie.average_rating|floatformat:1 }} / 10</strong> · {{ movie.rating_count }} vote{{ movie.rating_count|pluralize }}{% else %}Not yet rated{% endif %}</p>
+                    <p class="movie-excerpt">{{ movie.description|truncatewords:18 }}</p>
+                    <div class="card-actions">
+                        <a href="{% url 'movie_detail' movie.id %}" class="btn btn-small">View details</a>
+                        <form method="post" action="{% url 'toggle_watchlist' movie.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-secondary btn-small">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Your watchlist is empty. Add films you want to watch from their detail pages.</p>
+            <a href="{% url 'index' %}" class="btn">Browse films</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

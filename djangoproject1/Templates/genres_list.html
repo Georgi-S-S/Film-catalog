@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Genres - CINEMAX{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <p class="section-kicker">BROWSE BY MOOD</p>
+    <h2>All genres</h2>
+    {% if genres %}
+        <div class="genre-grid">
+            {% for genre in genres %}
+                <a href="{% url 'genre_detail' genre.id %}" class="genre-card">
+                    <h3>{{ genre.name }}</h3>
+                    <p>{{ genre.movie_count }} film{% if genre.movie_count != 1 %}s{% endif %}</p>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No genres have been added yet.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
